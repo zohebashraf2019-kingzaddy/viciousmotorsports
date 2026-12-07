@@ -47,7 +47,6 @@ The site runs without any env vars — only booking/contact submission need Supa
 | `config/faqs.ts` | FAQ questions/answers (also feeds FAQ structured data) |
 
 ### ⚠️ Confirm with the owner before launch
-- **Hours** — not provided yet. Every day is `null`, so the site shows "Call for current hours". Fill in `business.hours`.
 - **Google rating / review count** (`5.0`, `51`) — update when they change.
 - **Review quotes** — `business.reviews` is empty on purpose. Only add real, owner-approved quotes.
 - **Google "write a review" link** — replace with `https://search.google.com/local/writereview?placeid=PLACE_ID` once you have the Place ID.

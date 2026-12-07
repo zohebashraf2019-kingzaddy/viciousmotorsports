@@ -29,17 +29,16 @@ export const business = {
   },
   geo: { lat: 39.5216, lng: -119.7966 }, // CONFIRM: approximate — verify from Google Business Profile
 
-  // Hours were not provided. Set open/close (24h "HH:MM") per day, or null for closed.
-  // While every day is null, the site shows "Call for current hours" instead of a schedule.
+  // 24h "HH:MM"; null = closed. Feeds the Contact section and Google structured data.
   hours: [
-    { day: "Monday", open: null, close: null },
-    { day: "Tuesday", open: null, close: null },
-    { day: "Wednesday", open: null, close: null },
-    { day: "Thursday", open: null, close: null },
-    { day: "Friday", open: null, close: null },
-    { day: "Saturday", open: null, close: null },
+    { day: "Monday", open: "09:00", close: "16:00" },
+    { day: "Tuesday", open: "08:00", close: "18:00" },
+    { day: "Wednesday", open: "08:00", close: "18:00" },
+    { day: "Thursday", open: "08:00", close: "18:00" },
+    { day: "Friday", open: "08:00", close: "18:00" },
+    { day: "Saturday", open: "08:00", close: "12:00" },
     { day: "Sunday", open: null, close: null },
-  ] as DayHours[], // CONFIRM
+  ] as DayHours[],
 
   financing: true,
   familyOwned: true, // shown on the storefront sign: "Family Owned and Operated"
