@@ -61,7 +61,9 @@ export default function AdminPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => { if (authed) load(pw, tab); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [tab]);
+  // reload when the status tab changes (only after sign-in)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (authed) load(pw, tab); }, [tab]);
 
   if (!authed)
     return (

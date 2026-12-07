@@ -103,8 +103,8 @@ export default function BookingForm({ defaultService }: { defaultService?: strin
         <CheckCircle2 className="text-volt" size={40} />
         <h3 className="font-display mt-4 text-4xl uppercase">Request received</h3>
         <p className="mt-3 text-white/80">
-          Your appointment is <strong className="text-volt">pending confirmation</strong> — it isn't booked until we confirm it.
-          {done.emailed ? " We emailed you a copy." : ""} We'll reach out to confirm or suggest another time.
+          Your appointment is <strong className="text-volt">pending confirmation</strong> — it isn&apos;t booked until we confirm it.
+          {done.emailed ? " We emailed you a copy." : ""} We&apos;ll reach out to confirm or suggest another time.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href={`/booking/status/${done.id}?t=${done.token}`} className="btn-volt">Track request status</Link>
@@ -118,7 +118,7 @@ export default function BookingForm({ defaultService }: { defaultService?: strin
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="border border-white/10 bg-coal/85 p-6 backdrop-blur-md md:p-8" aria-label="Appointment request">
         <h3 className="font-display text-3xl uppercase">Request an appointment</h3>
-        <p className="mt-1 text-sm text-mute">We'll confirm by phone or email. Nothing is booked until we approve it.</p>
+        <p className="mt-1 text-sm text-mute">We&apos;ll confirm by phone or email. Nothing is booked until we approve it.</p>
 
         {/* honeypot */}
         <input type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden {...register("company")} />
@@ -192,7 +192,7 @@ export default function BookingForm({ defaultService }: { defaultService?: strin
             {err("preferredTime")}
           </div>
           <div className="sm:col-span-2">
-            <label className="label" htmlFor="description">What's going on / what do you want done?</label>
+            <label className="label" htmlFor="description">What&apos;s going on / what do you want done?</label>
             <textarea id="description" rows={4} className="field resize-y" placeholder="e.g. 2-inch level, 20x10 wheels and 33s. Or: pulling right after new tires." {...register("description")} />
           </div>
           <div className="sm:col-span-2">

@@ -33,7 +33,7 @@ export default function About() {
             <p className="mt-6 text-white/75 md:text-lg">
               {business.name} — known on social as <span className="text-white">{business.altName}</span> — is a locally owned custom wheel,
               tire and suspension shop in {business.address.area}. From a fresh set of tires on the daily to a full lift, wheel and tire package
-              on the truck, or a drop and alignment on the weekend car, we build it like it's our own.
+              on the truck, or a drop and alignment on the weekend car, we build it like it&apos;s our own.
             </p>
             <p className="mt-4 text-white/60">
               We also install select bolt-ons like exhaust systems, tuners and bed covers while your vehicle is already in the bay.

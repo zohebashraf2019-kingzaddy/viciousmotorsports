@@ -31,7 +31,7 @@ export default function ContactForm() {
   if (status === "sent")
     return (
       <div className="flex items-center gap-3 border border-volt/40 bg-coal p-6" role="status">
-        <CheckCircle2 className="text-volt" /> Message sent — we'll get back to you soon.
+        <CheckCircle2 className="text-volt" /> Message sent — we&apos;ll get back to you soon.
       </div>
     );
 
