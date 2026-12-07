@@ -9,8 +9,8 @@ const NOTIFY = process.env.BUSINESS_NOTIFY_EMAIL || business.email;
 
 export const emailConfigured = () => Boolean(resend && FROM);
 
-const esc = (s: string | null | undefined) =>
-  (s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = (s: string | null | undefined) => (s ?? "").replace(/[&<>"']/g, (c) => ENTITIES[c] ?? c);
 
 const fmtDate = (d: string | null) =>
   d ? new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : "";

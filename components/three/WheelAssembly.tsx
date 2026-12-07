@@ -201,14 +201,15 @@ export function BrakeAssembly({ lite }: { lite: boolean }) {
 
 export function Suspension({ lite }: { lite: boolean }) {
   const springGeo = useMemo(() => {
-    class Helix extends THREE.Curve<THREE.Vector3> {
-      getPoint(t: number, target = new THREE.Vector3()) {
-        const turns = 7;
-        const a = t * Math.PI * 2 * turns;
-        return target.set(Math.cos(a) * 0.19, t * 1.15, Math.sin(a) * 0.19);
-      }
-    }
-    return new THREE.TubeGeometry(new Helix(), lite ? 160 : 320, 0.03, lite ? 6 : 10, false);
+    // sample a helix and run a smooth curve through it (THREE.Curve's constructor is protected in the types)
+    const turns = 7;
+    const steps = turns * 24;
+    const pts = Array.from({ length: steps + 1 }, (_, i) => {
+      const t = i / steps;
+      const a = t * Math.PI * 2 * turns;
+      return new THREE.Vector3(Math.cos(a) * 0.19, t * 1.15, Math.sin(a) * 0.19);
+    });
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), lite ? 160 : 320, 0.03, lite ? 6 : 10, false);
   }, [lite]);
 
   return (
