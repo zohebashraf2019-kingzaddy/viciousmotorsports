@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Instagram, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Instagram, X } from "lucide-react";
 import { gallery } from "@/config/gallery";
 import { business } from "@/config/business";
 import SectionHeading from "@/components/ui/SectionHeading";
 
+const FEATURED = 5;
+
 export default function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     if (open === null) return;
@@ -32,24 +35,39 @@ export default function Gallery() {
           </a>
         </div>
 
-        <div className="mt-12 grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[240px] md:grid-cols-4">
-          {gallery.map((g, i) => (
-            <motion.button
-              key={g.src}
-              onClick={() => setOpen(i)}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, delay: (i % 4) * 0.06 }}
-              className={`group relative overflow-hidden bg-coal ${g.tall ? "row-span-2" : ""} ${g.wide ? "col-span-2" : ""}`}
-              aria-label={`Open photo: ${g.alt}`}
-            >
-              <Image src={g.src} alt={g.alt} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 transition group-hover:opacity-100" />
-              <span className="absolute bottom-3 left-3 right-3 translate-y-2 text-left text-xs text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">{g.alt}</span>
-            </motion.button>
+        {/* featured: 1 large + 4 small, all the same clean grid */}
+        <div className="mt-12 grid grid-cols-2 gap-3 md:h-[620px] md:grid-cols-4 md:grid-rows-2">
+          {gallery.slice(0, FEATURED).map((g, i) => (
+            <Tile key={g.src} i={i} onOpen={setOpen} className={i === 0 ? "col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto" : "aspect-square md:aspect-auto"} />
           ))}
         </div>
+
+        {/* the rest: hidden until asked for */}
+        <AnimatePresence initial={false}>
+          {showAll && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                {gallery.slice(FEATURED).map((g, k) => (
+                  <Tile key={g.src} i={k + FEATURED} onOpen={setOpen} className="aspect-square" />
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {gallery.length > FEATURED && (
+          <div className="mt-8 flex justify-center">
+            <button onClick={() => setShowAll((v) => !v)} className="btn-ghost" aria-expanded={showAll}>
+              {showAll ? <>Show less <ChevronUp size={16} /></> : <>View more photos (+{gallery.length - FEATURED}) <ChevronDown size={16} /></>}
+            </button>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>
@@ -75,5 +93,16 @@ export default function Gallery() {
         )}
       </AnimatePresence>
     </section>
+  );
+}
+
+function Tile({ i, className, onOpen }: { i: number; className: string; onOpen: (i: number) => void }) {
+  const g = gallery[i];
+  return (
+    <button onClick={() => onOpen(i)} className={`group relative overflow-hidden bg-coal ${className}`} aria-label={`Open photo: ${g.alt}`}>
+      <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(max-width:768px) 100vw, 50vw" : "(max-width:768px) 50vw, 25vw"} className="object-cover transition duration-700 group-hover:scale-105" />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+      <span className="absolute bottom-3 left-3 right-3 translate-y-2 text-left text-xs text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">{g.alt}</span>
+    </button>
   );
 }
