@@ -1,0 +1,51 @@
+/** Copy for the scroll-driven 3D build sequence. `range` = slice of scroll progress (0–1). */
+export const chapters = [
+  {
+    id: "intro",
+    range: [0, 0.16],
+    kicker: "01 — Roll in",
+    title: "Every build starts at the wheel.",
+    text: "Bring us the daily, the truck or the weekend toy. We'll talk fitment, stance and budget before a single lug comes off.",
+    image: "/images/gallery/storefront-corvette-f150.webp",
+  },
+  {
+    id: "lift",
+    range: [0.16, 0.32],
+    kicker: "02 — Up on the lift",
+    title: "Lift kits. Lowering. Coilovers.",
+    text: "Leveling and lift kits for trucks, lowering springs and coilovers for cars — installed right and set to the ride height you want.",
+    image: "/images/gallery/ram-trx-lifted.webp",
+  },
+  {
+    id: "brakes",
+    range: [0.32, 0.5],
+    kicker: "03 — Wheel off",
+    title: "Brakes that match the build.",
+    text: "With the wheel off we inspect pads, rotors and calipers — and handle replacements and brake upgrades in the same visit.",
+    image: "/images/gallery/bmw-m3-red-calipers.webp",
+  },
+  {
+    id: "tires",
+    range: [0.5, 0.68],
+    kicker: "04 — Wheels & tires",
+    title: "Custom wheels. Real rubber.",
+    text: "WELD, KMC, Toyo, Mickey Thompson, Falken and more — mounted, balanced, TPMS sorted and torqued to spec.",
+    image: "/images/gallery/silverado-lake.webp",
+  },
+  {
+    id: "align",
+    range: [0.68, 0.84],
+    kicker: "05 — Dialed in",
+    title: "Alignment, stock or modified.",
+    text: "Lifted, lowered or bone stock, we align it so it tracks straight and wears your new tires evenly.",
+    image: "/images/gallery/durango-alignment-rack.webp",
+  },
+  {
+    id: "book",
+    range: [0.84, 1],
+    kicker: "06 — Back on the ground",
+    title: "Your build is next.",
+    text: "Tell us what you're driving and what you want done. We'll confirm your appointment, with financing available.",
+    image: "/images/gallery/corvette-f150-tahoe.webp",
+  },
+] as const;
