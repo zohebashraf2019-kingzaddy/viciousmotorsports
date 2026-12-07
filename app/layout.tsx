@@ -3,7 +3,6 @@ import { Anton, Inter } from "next/font/google";
 import "./globals.css";
 import { business, siteUrl } from "@/config/business";
 import { localBusinessJsonLd } from "@/lib/seo";
-import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import MobileNavigation from "@/components/MobileNavigation";
 import Footer from "@/components/Footer";
@@ -59,7 +58,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-volt focus:px-4 focus:py-2 focus:text-black">
           Skip to content
         </a>
-        <SmoothScroll />
         <Navbar />
         <main id="main">{children}</main>
         <Footer />

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { services } from "@/config/services";
+import BackgroundVideo from "@/components/ui/BackgroundVideo";
 
 export default function ServiceSelector() {
   const [i, setI] = useState(0);
@@ -63,7 +64,7 @@ export default function ServiceSelector() {
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
               {s.video ? (
-                <video key={s.video} src={s.video} poster={s.poster} className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" aria-label={s.alt} />
+                <BackgroundVideo key={s.video} src={s.video} poster={s.poster} className="h-full w-full object-cover" label={s.alt} />
               ) : (
                 <motion.div className="relative h-full w-full" initial={{ scale: 1 }} animate={{ scale: 1.1 }} transition={{ duration: 12, ease: "linear" }}>
                   <Image src={s.poster} alt={s.alt} fill sizes="(max-width:768px) 100vw, 60vw" className="object-cover" />
