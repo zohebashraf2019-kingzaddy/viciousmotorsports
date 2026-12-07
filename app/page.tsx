@@ -1,6 +1,5 @@
 import Loader from "@/components/Loader";
-import CinematicHero from "@/components/CinematicHero";
-import ScrollAnimation from "@/components/ScrollAnimation";
+import SequenceScroll from "@/components/SequenceScroll";
 import ServiceSelector from "@/components/ServiceSelector";
 import FinancingBand from "@/components/sections/FinancingBand";
 import BookingSection from "@/components/sections/BookingSection";
@@ -21,8 +20,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <Loader />
-      <CinematicHero />
-      <ScrollAnimation />
+      <SequenceScroll />
       <ServiceSelector />
       <FinancingBand />
       <BookingSection />
