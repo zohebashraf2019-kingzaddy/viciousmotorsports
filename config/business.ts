@@ -88,6 +88,7 @@ export const navLinks = [
   { label: "Home", href: "/#top" },
   { label: "Services", href: "/#services" },
   { label: "About Us", href: "/#about" },
+  { label: "Videos", href: "/#videos" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Contact", href: "/#contact" },
 ];

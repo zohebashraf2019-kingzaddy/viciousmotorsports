@@ -14,6 +14,7 @@ Built by [Nexora Digital LLC](https://www.nexoradigital.live).
 | **Cinematic hero** | Full-screen background promo video of VMS's own shop footage (vertical clip on phones), headlight-flash reveal, slow push-in. Pauses when scrolled away. |
 | **Service selector** | 8 VMS services. Hover/click swaps the cinematic visual (shop video or photo) + copy + book button. Keyboard accessible. |
 | **Booking** | Real form → Supabase → Resend emails to shop + customer → customer status page → staff `/admin` dashboard to confirm / reschedule / decline. Requests are never shown as confirmed until staff confirm. |
+| **Watch the work** (`#videos`) | VMS's own videos with sound: one featured shop video + vertical reels (swipe row on phones). Cards are posters only; tapping opens a player that starts with audio, with next/prev and auto-advance. Links to Instagram & Facebook. Edit `config/reels.ts`. |
 | About, Reviews, Gallery, FAQ, Contact, Footer | All driven by `config/`. |
 | SEO | AutoRepair + TireShop JSON-LD, FAQPage + Service JSON-LD, per-service pages with metadata, sitemap, robots, OG image, canonical URLs. |
 
@@ -42,6 +43,7 @@ The site runs without any env vars — only booking/contact submission need Supa
 | `config/services.ts` | Services: name, copy, bullets, video/photo, SEO keywords |
 | `config/experience.ts` | Copy for the 6 scroll chapters |
 | `config/gallery.ts` | Gallery photos + alt text |
+| `config/reels.ts` | "Watch the work" videos (file, poster, title, length) |
 | `config/faqs.ts` | FAQ questions/answers (also feeds FAQ structured data) |
 
 ### ⚠️ Confirm with the owner before launch
@@ -96,6 +98,7 @@ See `.env.example`. Summary:
 ```
 public/
 ├── branding/   logo.png/webp (from VMS's round logo), icon-192, og-image.jpg
+├── videos/work/ full-length videos WITH audio for the "Watch the work" section
 ├── videos/     hero, hero-mobile, wheels, tires, lowering, brakes, tpms, accessories, booking (H.264, no audio, faststart)
 ├── images/     posters for each clip + gallery/ (real VMS builds & storefront)
 

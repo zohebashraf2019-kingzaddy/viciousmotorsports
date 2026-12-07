@@ -5,6 +5,7 @@ import BookingSection from "@/components/sections/BookingSection";
 import About from "@/components/sections/About";
 import GoogleReviews from "@/components/GoogleReviews";
 import Gallery from "@/components/sections/Gallery";
+import VideoReels from "@/components/sections/VideoReels";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
 import { faqs } from "@/config/faqs";
@@ -24,6 +25,7 @@ export default function Home() {
       <BookingSection />
       <About />
       <GoogleReviews />
+      <VideoReels />
       <Gallery />
       <FAQ />
       <Contact />
